@@ -13,35 +13,35 @@ module load r
 # Setup our grids
 #Rscript 0ABM-cluster-parameter_grid-2.R output=grid1.csv c1=0,50,100,200,300 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
 #Rscript 0ABM-cluster-parameter_grid-2.R output=grid2.csv c2=0,1,33,66,100 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-#Rscript 0ABM-cluster-parameter_grid-2.R output=grid3.csv C1=1,2,10,20,50 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-#Rscript 0ABM-cluster-parameter_grid-2.R output=grid4.csv C2=0.1,1,2,5,10 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
+Rscript 0ABM-cluster-parameter_grid-2.R output=grid3.csv C1=1 b1=50 ntick=500 store_patch_history=TRUE output_every=1 patch_output_every=1
+#Rscript 0ABM-cluster-parameter_grid-2.R output=grid4.csv C2=0.1,1,5,10 b1=0,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
 #Rscript 0ABM-cluster-parameter_grid-2.R output=grid5.csv S1=1,10,50,100,200 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-Rscript 0ABM-cluster-parameter_grid-2.R output=grid1.csv S2=1,10,50,100,200 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-Rscript 0ABM-cluster-parameter_grid-2.R output=grid2.csv I12=5,20,100,150,200 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-Rscript 0ABM-cluster-parameter_grid-2.R output=grid3.csv I21=5,20,100,150,200 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-Rscript 0ABM-cluster-parameter_grid-2.R output=grid4.csv s1=1,25,50,100,200 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-Rscript 0ABM-cluster-parameter_grid-2.R output=grid5.csv s2=1,25,50,100,200 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-#Rscript 0ABM-cluster-parameter_grid-2.R output=grid1.csv infectivity=0.00001,0.000025,0.00005,0.000075,0.0001 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-#Rscript 0ABM-cluster-parameter_grid-2.R output=grid2.csv K=10,20,30,40,50 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-#Rscript 0ABM-cluster-parameter_grid-2.R output=grid3.csv speed=1,5,10,15,20 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-#Rscript 0ABM-cluster-parameter_grid-2.R output=grid4.csv b2=0,1,5,10,20 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
-#Rscript 0ABM-cluster-parameter_grid-2.R output=grid5.csv im_mort_larvae=80,90,100,110,200 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
+#Rscript 0ABM-cluster-parameter_grid-2.R output=grid6.csv S2=1,50,100,200 b1=0,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
+#Rscript 0ABM-cluster-parameter_grid-2.R output=grid7.csv I12=5,20,100,150,200 b1=0,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
+#Rscript 0ABM-cluster-parameter_grid-2.R output=grid8.csv I21=5,20,100,150,200 b1=0,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
+#Rscript 0ABM-cluster-parameter_grid-2.R output=grid9.csv s1=1,25,50,100,200 b1=0,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
+#Rscript 0ABM-cluster-parameter_grid-2.R output=grid10.csv s2=25,50,100,200 b1=0,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
+#Rscript 0ABM-cluster-parameter_grid-2.R output=grid11.csv infectivity=0.00001,0.000025,0.00005,0.000075,0.0001 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
+#Rscript 0ABM-cluster-parameter_grid-2.R output=grid12.csv K=10,20,30,40,50 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
+#Rscript 0ABM-cluster-parameter_grid-2.R output=grid13.csv speed=1,5,10,15,20 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
+#Rscript 0ABM-cluster-parameter_grid-2.R output=grid14.csv b2=0,1,5,10,20 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
+#Rscript 0ABM-cluster-parameter_grid-2.R output=grid15.csv im_mort_larvae=80,90,100,110,200 b1=0,1,33,66,100 ntick=36500 store_patch_history=FALSE output_every=50
 
 # Now run the simulations
 #srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid1.csv x=b1 y=c1 reps=3 &
 #srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid2.csv x=b1 y=c2 reps=3 &
-#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid3.csv x=b1 y=C1 reps=3 &
-#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid4.csv x=b1 y=C2 reps=3 &
+srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid3.csv x=b1 y=C1 reps=3 &
+#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid4.csv x=b1 y=C2 reps=20 &
 #srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid5.csv x=b1 y=S1 reps=3 &
-srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid1.csv x=b1 y=S2 reps=3 &
-srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid2.csv x=b1 y=I12 reps=3 &
-srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid3.csv x=b1 y=I21 reps=3 &
-srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid4.csv x=b1 y=s1 reps=3 &
-srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid5.csv x=b1 y=s2 reps=3 &
-#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid1.csv x=b1 y=infectivity reps=3 &
-#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid2.csv x=b1 y=K reps=3 &
-#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid3.csv x=b1 y=speed reps=3 &
-#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid4.csv x=b1 y=b2 reps=3 &
-#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid5.csv x=b1 y=im_mort_larvae reps=3 &
+#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid6.csv x=b1 y=S2 reps=20 &
+#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid7.csv x=b1 y=I12 reps=3 &
+#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid8.csv x=b1 y=I21 reps=3 &
+#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid9.csv x=b1 y=s1 reps=3 &
+#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid10.csv x=b1 y=s2 reps=20 &
+#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid11.csv x=b1 y=infectivity reps=3 &
+#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid12.csv x=b1 y=K reps=3 &
+#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid13.csv x=b1 y=speed reps=3 &
+#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid14.csv x=b1 y=b2 reps=3 &
+#srun --nodes=1 Rscript ABM-mouse-Tmuris-CPP-parallel_multithreading-command_line.R grid=grid15.csv x=b1 y=im_mort_larvae reps=3 &
 
 wait

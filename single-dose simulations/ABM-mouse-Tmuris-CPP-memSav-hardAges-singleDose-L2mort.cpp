@@ -480,49 +480,49 @@ for(int i = 0; i < current_n_mice; i++) {
   L4[i] = std::accumulate(L4_ages[i].begin(), L4_ages[i].end(), 0.0);
   
   
-  // Apply mortality to current populations (after development)
-  /// No evidence that L1 & L2 are killed; assume no mortality for now
-  // // L1 immune mortality
-  // if(L1[i] > 0) {
-  //   int L1_deaths = R::rbinom(round(L1[i]), Th2[i]/(im_mort_larvae + Th2[i]));
-  //   L1[i] -= L1_deaths;
+  // // Apply mortality to current populations (after development)
+  // /// No evidence that L1 & L2 are killed; assume no mortality for now
+  // // // L1 immune mortality
+  // // if(L1[i] > 0) {
+  // //   int L1_deaths = R::rbinom(round(L1[i]), Th2[i]/(im_mort_larvae + Th2[i]));
+  // //   L1[i] -= L1_deaths;
+  // // }
+  
+  // // L2 immune mortality
+  // if(L2[i] > 0) {
+  //   // int L2_deaths = R::rbinom(round(L2[i]), Th2[i]/(im_mort_larvae + Th2[i]));
+  //   int L2_deaths = R::rbinom(round(L2[i]), 1/(1+exp(-0.1 * (Th2[i]-im_mort_larvae))));    
+  //   L2[i] -= L2_deaths;
   // }
   
-  // L2 immune mortality
-  if(L2[i] > 0) {
-    // int L2_deaths = R::rbinom(round(L2[i]), Th2[i]/(im_mort_larvae + Th2[i]));
-    int L2_deaths = R::rbinom(round(L2[i]), 1/(1+exp(-0.1 * (Th2[i]-im_mort_larvae))));    
-    L2[i] -= L2_deaths;
-  }
-  
-  // L3 immune mortality
-  if(L3[i] > 0) {
-    // int L3_deaths = R::rbinom(round(L3[i]), Th2[i]/(im_mort_larvae + Th2[i]));
-    int L3_deaths = R::rbinom(round(L3[i]), 1/(1+exp(-0.1 * (Th2[i]-im_mort_larvae))));
-    L3[i] -= L3_deaths;
-  }
+  // // L3 immune mortality
+  // if(L3[i] > 0) {
+  //   // int L3_deaths = R::rbinom(round(L3[i]), Th2[i]/(im_mort_larvae + Th2[i]));
+  //   int L3_deaths = R::rbinom(round(L3[i]), 1/(1+exp(-0.1 * (Th2[i]-im_mort_larvae))));
+  //   L3[i] -= L3_deaths;
+  // }
 
-  // // L4 immune mortality
-  // if(L4[i] > 0) {
-  //   // int L4_immune_deaths = R::rbinom(round(L4[i]), Th2[i]/(im_mort_adult + Th2[i]));
-  //   int L4_immune_deaths = R::rbinom(round(L4[i]), 1/(1+exp(-0.1 * (Th2[i]-im_mort_adult))));    
-  //   L4[i] -= L4_immune_deaths;
+  // // // L4 immune mortality
+  // // if(L4[i] > 0) {
+  // //   // int L4_immune_deaths = R::rbinom(round(L4[i]), Th2[i]/(im_mort_adult + Th2[i]));
+  // //   int L4_immune_deaths = R::rbinom(round(L4[i]), 1/(1+exp(-0.1 * (Th2[i]-im_mort_adult))));    
+  // //   L4[i] -= L4_immune_deaths;
     
-  //   if(L4[i] > 0) {
-  //     int L4_natural_deaths = R::rbinom(round(L4[i]), 1.0/death_L4);
-  //     L4[i] -= L4_natural_deaths;
-  //   }
-  // }
+  // //   if(L4[i] > 0) {
+  // //     int L4_natural_deaths = R::rbinom(round(L4[i]), 1.0/death_L4);
+  // //     L4[i] -= L4_natural_deaths;
+  // //   }
+  // // }
   
-  // L4 immune + natural mortality
-  if(L4[i] > 0) {
-    double p_immune  = 1.0/(1.0+exp(-0.1 * (Th2[i]-im_mort_adult)));
-    double p_natural = 1.0/death_L4;
-    double p_death   = 1.0 - (1.0 - p_immune) * (1.0 - p_natural);
+  // // L4 immune + natural mortality
+  // if(L4[i] > 0) {
+  //   double p_immune  = 1.0/(1.0+exp(-0.1 * (Th2[i]-im_mort_adult)));
+  //   double p_natural = 1.0/death_L4;
+  //   double p_death   = 1.0 - (1.0 - p_immune) * (1.0 - p_natural);
 
-    int L4_deaths = R::rbinom(round(L4[i]), p_death);
-    L4[i] -= L4_deaths;
-  }
+  //   int L4_deaths = R::rbinom(round(L4[i]), p_death);
+  //   L4[i] -= L4_deaths;
+  // }
 
   // // Adult immune + natural mortality
   // if(adult_worms[i] > 0) {

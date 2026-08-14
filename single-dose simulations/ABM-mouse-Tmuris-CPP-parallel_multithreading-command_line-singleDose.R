@@ -902,24 +902,24 @@ custom_sweep <- function(
     death_L4 = death.L4,
     b1 = 0,
     c1 = 200,
-    C1 = 15,
+    C1 = 19,
     s1 = 50,
     S1 = 100,
     I12 = 100,
-    apop1 = 0.4,
+    apop1 = 1/3,
     b2 = 0,
-    c2 = 35,
+    c2 = 40,
     C2 = 1,
     s2 = 50,
-    S2 = 100,
+    S2 = 65,
     I21 = 100,
-    apop2 = 0.2,
+    apop2 = 1/3,
     p = 2,
     q = 1,
-    ml3 = 0.00125,
-    ml4 = 0.00125,
+    ml3 = 0,
+    ml4 = 0,
     im_mort_adult = 1000, # Th2-mediated worm mortality half-sat
-    im_mort_larvae = 100 # Th2-mediated worm mortality half-sat
+    im_mort_larvae = 120 # Th2-mediated worm mortality half-sat
   )
   
   # Create output prefix with optional z_param

@@ -198,7 +198,7 @@ run_parallel_parameter_sweep_with_replicates <- function(
   clusterEvalQ(cl, {
     library(Rcpp)
     library(RcppArmadillo)
-    library(ggplot2)
+    #library(ggplot2)
     library(tidyr)
     library(dplyr)
     sourceCpp("ABM-mouse-Tmuris-CPP-memSav-hardAges.cpp")
@@ -875,7 +875,7 @@ custom_sweep <- function(
     patch_dim = 100,
     eggs_per_adult = 2000,
     decay_rate = 0.0125,
-    infectivity = 0.00005,
+    infectivity = 0.000075,
     mass_L1 = mass.L1,
     mass_L2 = mass.L2,
     mass_L3 = mass.L3,
@@ -893,20 +893,20 @@ custom_sweep <- function(
     s1 = 50,
     S1 = 100,
     I12 = 100,
-    apop1 = 0.4,
+    apop1 = 1/3,
     b2 = 0,
-    c2 = 38,
+    c2 = 40,
     C2 = 1,
     s2 = 50,
-    S2 = 100,
+    S2 = 65,
     I21 = 100,
-    apop2 = 0.25,
+    apop2 = 1/3,
     p = 2,
     q = 1,
-    ml3 = 0.00125,
-    ml4 = 0.00125,
-    im_mort_adult = 200, # Th2-mediated worm mortality half-sat
-    im_mort_larvae = 100 # Th2-mediated worm mortality half-sat
+    ml3 = 0, # was 0.00125
+    ml4 = 0, # was 0.00125
+    im_mort_adult = 1000, # Th2-mediated worm mortality half-sat
+    im_mort_larvae = 120 # Th2-mediated worm mortality half-sat
   )
   
   # Create output prefix with optional z_param
@@ -923,13 +923,15 @@ custom_sweep <- function(
     "reps"
   )
 
-  save_dir <- paste0(
-    "out-", n_cores, 
-    "cores_", 
-    n_replicates, 
-    "reps"
-  )
+  # save_dir <- paste0(
+  #   "out-", n_cores, 
+  #   "cores_", 
+  #   n_replicates, 
+  #   "reps"
+  # )
   
+  save_dir <- "results-cluster"
+
   results <- run_parallel_parameter_sweep_with_replicates(
     parameter_grid = parameter_grid,
     base_params = base_params,
@@ -961,7 +963,23 @@ custom_sweep <- function(
   write.csv(hist_6panel_output$plot_data, 
             file.path(save_dir, output_prefix, paste0(output_prefix, "-plot_data.csv")), 
             row.names = FALSE)
+
+# Print all fixed (non-grid) model parameters used in this run
+  fixed_params <- base_params[!names(base_params) %in% names(parameter_grid)]
   
+  cat("\n=== Fixed model parameters ===\n")
+  for (pname in names(fixed_params)) {
+    val <- fixed_params[[pname]]
+    val_str <- if (length(val) > 1) {
+      paste(round(val, 5), collapse = ", ")
+    } else {
+      as.character(val)
+    }
+    cat(sprintf("  %-20s = %s\n", pname, val_str))
+  }
+  cat("=============================================\n\n")
+  
+# Elapsed time
   elapsed <- (proc.time() - start_time)["elapsed"]
   
   cat(sprintf("Function took %.3f seconds\n", elapsed))
